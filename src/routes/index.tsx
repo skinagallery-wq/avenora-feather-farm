@@ -1,23 +1,52 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { CartProvider } from "@/components/site/cart";
+import { Header } from "@/components/site/Header";
+import { Hero } from "@/components/site/Hero";
+import { Products } from "@/components/site/Products";
+import { About } from "@/components/site/About";
+import { ChickenExperience } from "@/components/site/ChickenExperience";
+import { Facilities } from "@/components/site/Facilities";
+import { Sustainability } from "@/components/site/Sustainability";
+import { Stats } from "@/components/site/Stats";
+import { Testimonials } from "@/components/site/Testimonials";
+import { CartDrawer, Order } from "@/components/site/Order";
+import { Contact } from "@/components/site/Contact";
+import { Footer } from "@/components/site/Footer";
+import { useRevealAll } from "@/components/site/hooks";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "AVENORA — Premium Poultry Farm | Nature's Best. Fresh Every Day." },
+      { name: "description", content: "AVENORA produces fresh chicken, farm fresh eggs, day-old chicks and free-range poultry with care, quality and innovation." },
+      { property: "og:title", content: "AVENORA — Nature's Best. Fresh Every Day." },
+      { property: "og:description", content: "Premium poultry farming built on care, quality and innovation." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  useRevealAll();
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <CartProvider>
+      <Header />
+      <main>
+        <Hero />
+        <Products />
+        <About />
+        <ChickenExperience />
+        <Facilities />
+        <Stats />
+        <Sustainability />
+        <Testimonials />
+        <Order />
+        <Contact />
+      </main>
+      <Footer />
+      <CartDrawer />
+    </CartProvider>
   );
 }
