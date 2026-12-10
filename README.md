@@ -4,6 +4,10 @@ A polished, responsive website concept for a modern poultry and agricultural foo
 
 **Live demo:** https://avenora-feather-farm.lovable.app
 
+## Homepage preview
+
+![Avenora homepage preview](./avenora-homepage-screenshot.jpg)
+
 ## Project overview
 
 Avenora is an independent portfolio concept built around a forest-green and warm-cream visual identity, editorial typography, and photography-led sections. The experience is designed to feel natural, modern, and trustworthy while making key product and business information easy to explore.
